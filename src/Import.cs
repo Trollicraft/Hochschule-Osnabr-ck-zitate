@@ -12,11 +12,22 @@ namespace HSZitat
     /// <summary>Import aus Crossref (DOI), BibTeX und RIS.</summary>
     public static class Importer
     {
-        public static string Today()
+        /// <summary>Heutiges Datum in der Schreibweise des Leitfadens, z. B. "12. Okt. 2021".</summary>
+        public static string Today() { return DateText(DateTime.Now); }
+
+        static string DateText(DateTime d)
         {
             string[] m = { "Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez." };
-            var d = DateTime.Now;
             return d.Day + ". " + m[d.Month - 1] + " " + d.Year;
+        }
+
+        /// <summary>Zugriffsdatum aus einer Importdatei (2021-10-12 oder 2021/10/12/); ohne Angabe gilt der heutige Tag.</summary>
+        static string Accessed(string v)
+        {
+            var m = Regex.Match(v, @"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})");
+            DateTime d;
+            if (m.Success && DateTime.TryParseExact(m.Groups[1].Value + "-" + m.Groups[2].Value + "-" + m.Groups[3].Value, "yyyy-M-d", CultureInfo.InvariantCulture, DateTimeStyles.None, out d)) return DateText(d);
+            return v.Trim('/', ' ') == "" ? Today() : v.Trim('/', ' ');
         }
 
         // ---------- DOI ----------
@@ -155,7 +166,7 @@ namespace HSZitat
             string sp = one(new[] { "SP" }), ep = one(new[] { "EP" });
             string pages = ep != "" && ep != sp && !Regex.IsMatch(sp, @"[-\u2013]") ? sp + "-" + ep : sp;
             Common(s, one(new[] { "T2", "JO", "JF", "BT", "JA" }), one(new[] { "VL" }), pages, one(new[] { "PB" }), one(new[] { "CY", "PP" }),
-                all(new[] { "A2", "ED" }), one(new[] { "DO" }), one(new[] { "UR", "L2" }), one(new[] { "ET" }), one(new[] { "M1", "SN" }));
+                all(new[] { "A2", "ED" }), one(new[] { "DO" }), one(new[] { "UR", "L2" }), one(new[] { "ET" }), one(new[] { "M1", "SN" }), one(new[] { "Y2" }));
             return s;
         }
 
@@ -166,7 +177,7 @@ namespace HSZitat
         }
 
         static void Common(Source s, string container, string volume, string pages, string publisher, string place, string editors,
-            string doi, string url, string edition, string number)
+            string doi, string url, string edition, string number, string accessed)
         {
             var has = new HashSet<string>(SourceTypes.Get(s.Type).Fields.Select(f => f.Key));
             Action<string, string> set = (k, v) => { if (has.Contains(k)) s[k] = v; };
@@ -176,7 +187,7 @@ namespace HSZitat
             set("editors", editors); set("number", number);
             string d = CleanDoi(doi); if (d == "" && url.Contains("doi.org/")) d = CleanDoi(url);
             set("doi", d);
-            if (d == "" && url != "") { set("url", url); if (has.Contains("url")) set("accessed", Today()); }
+            if (d == "" && url != "") { set("url", url); if (has.Contains("url")) set("accessed", Accessed(accessed)); }
             if (edition != "") set("edition", Regex.IsMatch(edition, @"^\d+\.?$") ? edition.TrimEnd('.') + ". Aufl." : edition);
         }
 
@@ -236,7 +247,7 @@ namespace HSZitat
             s["title"] = g("title") + (sub == "" ? "" : ". " + sub);
             string pub = g("publisher"); if (pub == "") pub = or("school", "institution");
             Common(s, s.Type == "article" ? or("journal", "journaltitle") : g("booktitle"), g("volume"), g("pages"), pub, or("address", "location"),
-                BibNames(raw("editor")), g("doi"), raw("url").Trim('{', '}').Replace("\\", ""), g("edition"), g("number"));
+                BibNames(raw("editor")), g("doi"), raw("url").Trim('{', '}').Replace("\\", ""), g("edition"), g("number"), g("urldate"));
             return s;
         }
 

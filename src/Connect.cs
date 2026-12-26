@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("HS-Zitat")]
 [assembly: System.Reflection.AssemblyVersion("1.0.0.0")]   // bleibt fest, steht so in der Registry
-[assembly: System.Reflection.AssemblyFileVersion("1.3.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.3.1.0")]
 [assembly: ComVisible(false)]
 
 namespace HSZitat

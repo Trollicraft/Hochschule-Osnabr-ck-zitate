@@ -18,7 +18,7 @@ namespace HSZitat
     /// </summary>
     public class Updater
     {
-        public const string CurrentVersion = "1.3.0";
+        public const string CurrentVersion = "1.3.1";
         /// <summary>Ablageort der Updates; leer heißt ausgeschaltet.</summary>
         public const string DefaultSource = "https://raw.githubusercontent.com/Trollicraft/Hochschule-Osnabr-ck-zitate/main/update";
 

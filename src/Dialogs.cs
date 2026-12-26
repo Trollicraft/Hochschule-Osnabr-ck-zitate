@@ -162,7 +162,13 @@ namespace HSZitat
                 bool people = key == "authors" || key == "editors";
                 var b = new TextBox { Dock = DockStyle.Fill, Multiline = f.Multi, AcceptsReturn = people, Text = source[key].Replace("\r", "").Replace("\n", "\r\n") };
                 if (f.Multi) { b.Height = Font.Height * (people ? 4 : 3); b.ScrollBars = ScrollBars.Vertical; }
-                b.TextChanged += (o, e) => { source[key] = b.Text.Replace("\r", ""); ShowPreview(); };
+                b.TextChanged += (o, e) =>
+                {
+                    source[key] = b.Text.Replace("\r", "");
+                    // Wer eine URL einträgt, ruft sie meist gerade ab. Ein vorhandenes Datum bleibt stehen.
+                    if (key == "url" && source["url"] != "" && source["doi"] == "" && source["accessed"] == "" && boxes.ContainsKey("accessed")) boxes["accessed"].Text = Importer.Today();
+                    ShowPreview();
+                };
                 boxes[key] = b;
                 if (f.Hint == "") { fields.Controls.Add(b, 1, row++); continue; }
                 fields.Controls.Add(b, 1, row++);

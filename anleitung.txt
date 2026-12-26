@@ -1,4 +1,4 @@
-HS-ZITAT 1.3
+HS-ZITAT 1.3.1
 App und Word-Add-in für den Zitierstil aus dem "Leitfaden zur Erstellung einer wissenschaftlichen Arbeit", 8. Auflage
 
 INSTALLIEREN ODER AKTUALISIEREN
@@ -13,6 +13,7 @@ PDF hinzufügen      PDFs auswählen oder ins Fenster ziehen, auch ganze Ordner.
                     holt die Angaben von crossref.org. Was es nicht sicher findet, steht unter "Noch zu prüfen".
                     Jede PDF wird in deinen Sammlungsordner kopiert, falls sie nicht schon dort liegt.
 Neue Quelle         Von Hand oder mit einer DOI eintragen. Abgerufene Angaben bitte immer gegenprüfen.
+                    Das Zugriffsdatum bei Internetquellen ist mit dem heutigen Tag vorausgefüllt und lässt sich ändern.
 BibTeX/RIS          Quellen aus Citavi, Zotero oder einem Bibliothekskatalog übernehmen.
 Ordner zuweisen     Quellen z. B. nach Kapiteln ordnen. Eine Quelle darf in mehreren Ordnern liegen.
 Meine Notiz         Nur für dich. Notizen gelangen nicht in die Word-Datei.

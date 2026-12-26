@@ -102,5 +102,9 @@ static class T {
     System.IO.File.Delete(main); try { g1.Refresh(); Eq("fehlt","leer","Fehler"); } catch(UserError) { } Eq("alte Sammlung bleibt", new Library(p).Sources.Count+"", "3");
     // Bibliothek aus Version 1.0
     var old=System.IO.Path.Combine(dir,"alt.json"); System.IO.File.WriteAllText(old, "[{\"Id\":\"abc\",\"Type\":\"book\",\"Fields\":{\"title\":\"T\",\"authors\":\"A, B\"}}]"); var o1=new Library(old); o1.Put(mr); Eq("v1.0", new Library(old).Find("abc")["title"]+new Library(old).Sources.Count, "T2");
+    var td=Importer.Today();
+    var ac=Importer.Parse("@online{a, author={{X}}, title={T}, url={https://a.de}, urldate={2021-10-02}}\n@online{b, author={{X}}, title={U}, url={https://b.de}}\n@article{c, author={A, B}, title={V}, journal={J}, doi={10.1234/x}, url={https://c.de}}");
+    Eq("urldate", ac[0]["accessed"], "2. Okt. 2021"); Eq("heute", ac[1]["accessed"], td); Eq("mit DOI kein Datum", ac[2]["accessed"], "");
+    Eq("ris Y2", Importer.Parse("TY  - ELEC\nAU  - X\nTI  - T\nUR  - https://a.de\nY2  - 2020/03/09/\nER  - ")[0]["accessed"], "9. März 2020");
     Eq("doi klammer", Importer.CleanDoi("(doi:10.1016/S0014-5793(01)03313-0)."), "10.1016/S0014-5793(01)03313-0");
     Console.WriteLine((N-Fail) + " von " + N + " bestanden"); return Fail; } }
