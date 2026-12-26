@@ -1,0 +1,48 @@
+HS-ZITAT 1.3
+App und Word-Add-in für den Zitierstil aus dem "Leitfaden zur Erstellung einer wissenschaftlichen Arbeit", 8. Auflage
+
+INSTALLIEREN ODER AKTUALISIEREN
+1. Die ZIP-Datei entpacken (Rechtsklick, "Alle extrahieren").
+2. Word schließen und "Installieren.cmd" doppelklicken. Schon eingetragene Quellen bleiben erhalten.
+   Falls Windows warnt, dass der Herausgeber unbekannt ist: Das Programm ist nicht signiert.
+   Über "Weitere Informationen" und "Trotzdem ausführen" geht es weiter.
+3. Auf dem Desktop liegt die App "HS-Zitat". In Word steht neben "Referenzen" der Reiter "HS-Zitat".
+
+DIE APP: QUELLEN SAMMELN
+PDF hinzufügen      PDFs auswählen oder ins Fenster ziehen, auch ganze Ordner. Das Programm sucht DOI und Titel in der PDF und
+                    holt die Angaben von crossref.org. Was es nicht sicher findet, steht unter "Noch zu prüfen".
+                    Jede PDF wird in deinen Sammlungsordner kopiert, falls sie nicht schon dort liegt.
+Neue Quelle         Von Hand oder mit einer DOI eintragen. Abgerufene Angaben bitte immer gegenprüfen.
+BibTeX/RIS          Quellen aus Citavi, Zotero oder einem Bibliothekskatalog übernehmen.
+Ordner zuweisen     Quellen z. B. nach Kapiteln ordnen. Eine Quelle darf in mehreren Ordnern liegen.
+Meine Notiz         Nur für dich. Notizen gelangen nicht in die Word-Datei.
+
+TEAMS-ORDNER UND MEHRERE GERÄTE
+1. In Teams beim Ordner unter "Dateien" auf "Synchronisieren" klicken. Er erscheint dann im Windows-Explorer.
+2. In der App "Speicherort" anklicken und diesen Ordner auswählen. Quellen und PDFs werden dorthin kopiert.
+3. Auf jedem weiteren Gerät: Ordner synchronisieren, HS-Zitat installieren und denselben Ordner auswählen.
+Warte beim Gerätewechsel, bis OneDrive fertig synchronisiert hat. Wurde doch auf zwei Geräten gleichzeitig geändert,
+führt das Programm beide Stände zusammen; bei derselben Quelle gilt die spätere Änderung.
+
+IN WORD ZITIEREN
+Zitat einfügen      Cursor vor den Punkt am Satzende setzen, Quelle doppelklicken, evtl. Seite eintragen, einfügen.
+                    Beim ersten Mal fragt das Add-in nach der Zitierweise (Kapitel 3.3.6 a, b oder c).
+Zitat bearbeiten    Cursor in das Zitat setzen oder direkt hinter die Fußnotenziffer. Dort lässt es sich auch löschen.
+Quellen verwalten   Öffnet dieselbe Sammlung wie die App.
+Literaturverzeichnis  Cursor unter die Überschrift setzen und einmal einfügen. Danach aktualisiert es sich selbst.
+Alles aktualisieren Nach Änderungen in der App, nach dem Löschen oder Verschieben von Text und vor der Abgabe anklicken.
+
+GUT ZU WISSEN
+- Zitate und Literaturverzeichnis nicht von Hand ändern, die Änderung wird sonst überschrieben.
+- a, b, c hinter der Jahreszahl und "ebd." in Fußnoten setzt das Add-in selbst.
+- Gesetze: "§ 6 Abs. 2 der Düngeverordnung" schreibst du selbst in den Satz, das Add-in setzt (DüV 2007) dahinter.
+- Ohne eigenen Speicherort liegen die Quellen in %APPDATA%\HSZitat und die PDFs in Dokumente\HS-Zitat\PDFs.
+- An crossref.org werden nur DOI oder Titel geschickt, nie die PDF selbst.
+- PDFs in einem geteilten Teams-Ordner können alle Mitglieder des Teams sehen.
+
+UPDATES
+Ab Version 1.3 suchen App und Word beim Start auf github.com nach einer neuen Version. Sie wird im Hintergrund geladen und
+installiert, sobald Word und die App geschlossen sind. Dabei werden keine Quellen oder Dokumente übertragen.
+
+ENTFERNEN
+"Entfernen.cmd" doppelklicken. Quellen und PDFs bleiben erhalten.
